@@ -2,6 +2,9 @@ package cuchaz.enigma.gui;
 
 import java.awt.Font;
 
+import javax.swing.text.Element;
+import javax.swing.text.View;
+
 import de.sciss.syntaxpane.DefaultSyntaxKit;
 import de.sciss.syntaxpane.components.LineNumbersRuler;
 import de.sciss.syntaxpane.syntaxkits.JavaSyntaxKit;
@@ -11,6 +14,13 @@ import cuchaz.enigma.gui.config.UiConfig;
 
 public class EnigmaSyntaxKit extends JavaSyntaxKit {
 	private static Configuration configuration = null;
+
+	@Override
+	public View create(Element elem) {
+		// SyntaxPane's default view paints through old integer text APIs, which
+		// drifts from Swing's model coordinates under fractional OS scaling.
+		return new EnigmaSyntaxView(elem, getConfig());
+	}
 
 	@Override
 	public Configuration getConfig() {
